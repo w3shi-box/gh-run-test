@@ -1,6 +1,7 @@
 name: poc
 
-on: push
+on:
+  push
 
 jobs:
   build:
